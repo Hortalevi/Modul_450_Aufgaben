@@ -22,9 +22,6 @@ public class Konto {
     }
 
     public double getKontostand() {
-        if (kontostand >= 0) {
-            return kontostand;
-        }
         return kontostand;
     }
 }
