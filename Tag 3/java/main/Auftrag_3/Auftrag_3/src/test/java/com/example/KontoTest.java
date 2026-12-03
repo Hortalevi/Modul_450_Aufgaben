@@ -46,4 +46,41 @@ public class KontoTest {
     public void einzahlenNegativIstUngueltig() {
         konto.einzahlen(-50);
     }
+
+    @Test
+    public void abhebenVerringertKontostand() throws Exception {
+        konto.einzahlen(100);
+        konto.abheben(30);
+        assertEquals(70.0, konto.getKontostand(), DELTA);
+    }
+
+    @Test
+    public void abhebenMitRappen() throws Exception {
+        konto.einzahlen(100);
+        konto.abheben(0.5);
+        assertEquals(99.5, konto.getKontostand(), DELTA);
+    }
+
+    @Test
+    public void ganzenKontostandAbheben() throws Exception {
+        konto.einzahlen(100);
+        konto.abheben(100);
+        assertEquals(0.0, konto.getKontostand(), DELTA);
+    }
+
+    @Test(expected = IllegalStateException.class)
+    public void abhebenMehrAlsKontostandIstUngueltig() throws Exception {
+        konto.einzahlen(100);
+        konto.abheben(150);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void abheben0IstUngueltig() throws Exception {
+        konto.abheben(0);
+    }
+
+    @Test(expected = IllegalArgumentException.class)
+    public void abhebenNegativIstUngueltig() throws Exception {
+        konto.abheben(-20);
+    }
 }
