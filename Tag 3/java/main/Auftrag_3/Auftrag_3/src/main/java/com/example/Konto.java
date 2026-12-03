@@ -11,14 +11,14 @@ public class Konto {
         kontostand += betrag;
     }
 
-    public void abheben(double betrag) throws Exception {
+    public void abheben(double betrag) {
         if (betrag <= 0) {
             throw new IllegalArgumentException("Ungültiger Betrag");
         }
         if (betrag > kontostand) {
-            throw new Exception("Nicht genug Guthaben");
+            throw new IllegalStateException("Nicht genug Guthaben");
         }
-        kontostand = (int) (kontostand - betrag);
+        kontostand -= betrag;
     }
 
     public double getKontostand() {
