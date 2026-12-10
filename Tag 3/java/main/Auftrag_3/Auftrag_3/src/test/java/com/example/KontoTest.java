@@ -1,16 +1,16 @@
 package com.example;
 
-import org.junit.Before;
-import org.junit.Test;
+import static org.junit.Assert.*;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
-import static org.junit.Assert.assertEquals;
+import org.junit.jupiter.api.*;
 
 public class KontoTest {
 
     private static final double DELTA = 0.0001;
     private Konto konto;
 
-    @Before
+    @BeforeEach
     public void setUp() {
         konto = new Konto();
     }
@@ -32,19 +32,25 @@ public class KontoTest {
         assertEquals(10000.0, konto.getKontostand(), DELTA);
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void einzahlenUeber10000IstUngueltig() {
-        konto.einzahlen(10000.01);
+        assertThrows(IllegalArgumentException.class, () -> {
+            konto.einzahlen(10000.01);
+        });
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void einzahlen0IstUngueltig() {
-        konto.einzahlen(0);
+        assertThrows(IllegalArgumentException.class, () -> {
+            konto.einzahlen(0);
+        });
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void einzahlenNegativIstUngueltig() {
-        konto.einzahlen(-50);
+        assertThrows(IllegalArgumentException.class, () -> {
+            konto.einzahlen(-50);
+        });
     }
 
     @Test
@@ -68,19 +74,25 @@ public class KontoTest {
         assertEquals(0.0, konto.getKontostand(), DELTA);
     }
 
-    @Test(expected = IllegalStateException.class)
-    public void abhebenMehrAlsKontostandIstUngueltig() throws Exception {
+    @Test
+    public void abhebenMehrAlsKontostandIstUngueltig() {
         konto.einzahlen(100);
-        konto.abheben(150);
+        assertThrows(IllegalStateException.class, () -> {
+            konto.abheben(150);
+        });
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void abheben0IstUngueltig() throws Exception {
-        konto.abheben(0);
+    @Test
+    public void abheben0IstUngueltig() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            konto.abheben(0);
+        });
     }
 
-    @Test(expected = IllegalArgumentException.class)
-    public void abhebenNegativIstUngueltig() throws Exception {
-        konto.abheben(-20);
+    @Test
+    public void abhebenNegativIstUngueltig() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            konto.abheben(-20);
+        });
     }
 }
